@@ -7,7 +7,7 @@ This is an online appendix for the paper. This page contains:
 Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
 All data associated with this work is licensed and released under a
-[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
+[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa]. The TREC Complex Answer Retrieval and entity aspect linking datasets have their individual licenses. For details, check the respective web pages.
 
 [![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
 
