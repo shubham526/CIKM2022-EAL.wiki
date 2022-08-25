@@ -15,4 +15,14 @@ All data associated with this work is licensed and released under a
 [cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
 
+## 1. Downloads
+
+| Resource | Link | Comments |
+|:--------|:------|:-------------|
+| TREC Complex Answer Retrieval (CAR) dataset|[Link](http://trec-car.cs.unh.edu/datareleases/) | We use the `paragraphCorpus`. |
+| Entity aspect linking dataset|[Link](https://www.cs.unh.edu/~dietz/eal-dataset-2020/) | We use the following subsets from this dataset: `train-small`, `test`, `nanni-test`, `validation`. |
+| Entity ranking dataset |[Link](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/Edl0jroPjVVMkv_tqFWHFuwBdCOpmBv0c372zhxx9-f2Gw?e=8bcos2) | Entity ranking dataset derived from the entity aspect linking dataset above.|
+| Trained models | [Link](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUUYy3R44EZFk2ldwljWsJYBqVuIPm0ll6Z6uK40KdAkOg?e=MRFT05) | Trained models (entity ranking + entity aspect linking baselines).|
+| Runs | [Link](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUiYz7j_c3BKseBtKiFqi58Btu9_9rI3OKm7hww4Hy58aA?e=6mIfHH) | Both entity ranking runs and aspect ranking runs provided.|
+
 
