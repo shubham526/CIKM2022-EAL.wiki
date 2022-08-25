@@ -1,5 +1,4 @@
-Shubham Chatterjee and Laura Dietz. 2022. [BERT-ER: Query-specific BERT Entity Representations for
-Entity Ranking](https://www.cs.unh.edu/~sc1242/publications/pdf/sigir2022.pdf). In _Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR ’22)._
+Shubham Chatterjee and Laura Dietz. 2022. [Predicting Guiding Entities for Entity Aspect Linking](https://www.cs.unh.edu/~sc1242/publications/pdf/cikm2022.pdf). In _Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM '22)._
 
 This is an online appendix for the paper. This page contains:
 - Instructions on how to execute the code. 
