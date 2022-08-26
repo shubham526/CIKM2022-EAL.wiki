@@ -36,17 +36,17 @@ All data associated with this work is licensed and released under a
 
 Below, we provide instructions on how to use the code provided in this repository. In general, you can use the `--help` option with evey python script to look at the complete set of arguments to be provided to the script. The help utility also provides a short description of what each argument means. 
 
-### 2.1 Preliminaries
+### 2.1. Preliminaries
 
 - To run the code, we recommend **creating a virtual environment**. This can be achieved, for example, using `venv` as follows: 
 ```
-python3 -m venv $envireonment_name
+python3 -m venv $environment_name
 ```
 where `$environment_name` is the name of the environment. For example, if you want to name your environment as "env" then execute the command: `python3 -m venv env`. 
 
 - Once the virtual environment is created, **activate the environment using**: 
 ```
-source $envireonment_name/bin/activate
+source $environment_name/bin/activate
 ```
 
 - Next, **install the required packages** using the `requirements.txt` provided as follows: 
