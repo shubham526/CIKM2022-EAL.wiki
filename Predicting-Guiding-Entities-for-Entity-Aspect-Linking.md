@@ -16,11 +16,17 @@ All data associated with this work is licensed and released under a
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
 
 ## 1. Downloads
+### 1.1. Publicly available datasets
 
 | Resource | Comments |
 |:--------|:-------------|
 | [TREC Complex Answer Retrieval (CAR) dataset](http://trec-car.cs.unh.edu/datareleases/) | We use the `paragraphCorpus`. |
 | [Entity aspect linking dataset](https://www.cs.unh.edu/~dietz/eal-dataset-2020/) | We use the following subsets from this dataset: `train-small`, `test`, `nanni-test`, `validation`. |
+
+### 1.2. Resources released with this work
+
+| Resource | Comments |
+|:--------|:-------------|
 | [Entity ranking dataset](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/Edl0jroPjVVMkv_tqFWHFuwBdCOpmBv0c372zhxx9-f2Gw?e=8bcos2) | Entity ranking dataset derived from the entity aspect linking dataset above.|
 | [Trained models](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUUYy3R44EZFk2ldwljWsJYBqVuIPm0ll6Z6uK40KdAkOg?e=MRFT05) | Trained models (entity ranking + entity aspect linking baselines).|
 | [Runs](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUiYz7j_c3BKseBtKiFqi58Btu9_9rI3OKm7hww4Hy58aA?e=6mIfHH) | Both entity ranking runs and aspect ranking runs provided.|
@@ -50,25 +56,44 @@ python -m pip install -r requirements.txt
 
 ### 2.2. Create training data for the entity ranking model
 
-You can use the python script called `make_train_data.py` to create training data for the entity ranking model. This script can create training data for either a pairwise or a pointwise ranking model. The data is saved in JSON-L format (each line in the file is a JSON-encoded string) in the directory provided with the `--save` option. The name of the file corresponds to the type of data. For example, pairwise training data would be saved as `train.pairwise.jsonl`.
+You can use the python script called [`make_train_data.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_train_data.py) to create training data for the entity ranking model. This script can create training data for either a pairwise or a pointwise ranking model. The data is saved in JSON-L format (each line in the file is a JSON-encoded string) in the directory provided with the `--save` option. The name of the file corresponds to the type of data. For example, pairwise training data would be saved as `train.pairwise.jsonl`.
 
 ### 2.3. Create test/dev data for the entity ranking model
 
-Analogously, you can also create test/dev data for the entity ranking model using the script `make_dev_or_test_data.py`. As above, this script saves the data in JSON-L format. Note that the `--save` option here expects the *full path to the output file* and not just the output directory. For example, if you want to save the test data as `test.jsonl` in the directory `/foo/save/`, then you need to provide `/foo/save/test.jsonl` to the `--save` option. 
+Analogously, you can also create test/dev data for the entity ranking model using the script [`make_dev_or_test_data.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_dev_or_test_data.py). As above, this script saves the data in JSON-L format. Note that the `--save` option here expects the *full path to the output file* and not just the output directory. For example, if you want to save the test data as `test.jsonl` in the directory `/foo/save/`, then you need to provide `/foo/save/test.jsonl` to the `--save` option. 
 
 ### 2.4. Create a TSV file of "queries"
 
 In this work, we treat the context provided with the entity aspect linking dataset as a "query". 
 
-To create a TSV file of `QueryId-->Query` mappings, use the script `make_queries_file.py`. 
+To create a TSV file of `QueryId-->Query` mappings, use the script [`make_queries_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_queries_file.py). 
 
 ### 2.5. Create a ground truth file for the entity ranking model
 
 In this work, we derive a "ground truth" of entities from the entity aspect linking dataset to train our entity ranking model (for details, see paper). 
 
-To create this entity ground truth, use the script `make_qrel_file.py`. The ground truth is saved in standard TREC format which is compatible with [`trec_eval`](https://github.com/usnistgov/trec_eval). 
+To create this entity ground truth, use the script [`make_qrel_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_qrel_file.py). The ground truth is saved in standard TREC format which is compatible with [`trec_eval`](https://github.com/usnistgov/trec_eval). 
 
-## 3. Train the baseline entity aspect linking models and the entity ranking models
+## 3. Mapping from CAR EntityIds to Wikipedia2Vec/E-BERT embeddings
+
+The entity ranking method `Relatedness` described under RQ3 in Section 5 of the paper ranks entities using the cosine similarity of entity embeddings. The entityIds in the entity aspect linking dataset from Ramsdell et al. are in the format of entityIds from TREC Complex Answer Retrieval (i.e., of the form `enwiki:`). For ease of reproducibility and use, we map the CAR entityIds (found in paragraphs from the `paragraphCorpus` of the TREC CAR dataset) to the Wikipedia2Vec and E-BERT embeddings. We provide this mapping in JSON format for download above. Alternatively, you may also create these files yourself (see instructions below). 
+
+### 3.1. Creating JSON file of mappings from CAR EntityIds to Wikipedia2Vec/E-BERT embeddings
+
+We provide two scripts for this purpose: 
+- [`car_make_ebert_embedding_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/car_make_ebert_embedding_file.py)
+- [`car_make_wiki2vec_embedding_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/car_make_wiki2vec_embedding_file.py)
+
+For usage instructions, run the scripts with `--help`. 
+
+**Wikipedia2Vec embedding data.** We use the Wiki2Vec embeddings with graph component provided by [`Gerritse et al., 2020`](https://github.com/informagi/GEEER).
+
+**E-BERT embedding data.** We use the pre-trained E-BERT embedding models provided by the authors [here](https://github.com/NPoe/ebert).
+
+**Note.** We could not map several TREC CAR entityIds to Wikipedia2Vec/E-BERT embeddings. The code above produces a file called `unknown_car_entities.txt` that lists all such entities. We could not map approximately 30% of CAR entities to E-BERT embeddings and 5% of CAR entities to Wikipedia2Vec embeddings. 
+
+
+## 4. Train the baseline entity aspect linking models and the entity ranking models
 
 For ease of reproducibility, we use the easy-to-use library called **OpenMatch** [[Code](https://github.com/thunlp/OpenMatch)] [[Paper](https://dl.acm.org/doi/abs/10.1145/3404835.3462789)] to train the neural baselines for entity aspect linking (BERT, KNRM, Conv-KNRM in Table 1), as well as the entity ranking models `BERT-PRFPsg` and `BERT-LeadText`. The train/test/dev data can be downloaded above. Alternatively, you may create the data yourself using the code provided in this repository by following the instructions above. 
 
@@ -76,7 +101,7 @@ For ease of reproducibility, we use the easy-to-use library called **OpenMatch**
 
 The trained models are available for download through the links above. 
 
-## 4. Learning-To-Rank 
+## 5. Learning-To-Rank 
 
 For ease of reproducibility, we use the easy-to-use library called **RankLips**. RankLips takes several "run" files (in TREC format) as features and trains a list-wise Learning-To-Rank model (Coordinate Ascent) optimized for Mean Average Precision. For details, [read the documentation](https://www.cs.unh.edu/~dietz/rank-lips/).
 
