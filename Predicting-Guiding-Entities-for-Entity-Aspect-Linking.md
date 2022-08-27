@@ -31,6 +31,7 @@ All data associated with this work is licensed and released under a
 | [Trained models](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUUYy3R44EZFk2ldwljWsJYBqVuIPm0ll6Z6uK40KdAkOg?e=MRFT05) | Trained models (entity ranking + entity aspect linking baselines).|
 | [Runs](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUiYz7j_c3BKseBtKiFqi58Btu9_9rI3OKm7hww4Hy58aA?e=6mIfHH) | Both entity ranking runs and aspect ranking runs provided.|
 | [Learning-To-Rank](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EXcspVvT5NRFq3YSZU4o83IBLGwuy8TyEYxkiDKyPJTl6g?e=Cprzba) | Both runs as well as trained models are provided.|
+| [Entity embeddings](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUBoNIM0dBlLr3bKQ5PthZ4BKkiNKbKHgxkpU572SGuYJQ?e=zdYwjn) | Mapping from CAR EntityIds to Wikipedia2Vec/E-BERT embeddings.|
 
 ## 2. Running the code
 
@@ -66,7 +67,7 @@ Analogously, you can also create test/dev data for the entity ranking model usin
 
 In this work, we treat the context provided with the entity aspect linking dataset as a "query". 
 
-To create a TSV file of `QueryId-->Query` mappings, use the script [`make_queries_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_queries_file.py). 
+To create a TSV file of `$QueryId\t$QueryText` mappings, use the script [`make_queries_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_queries_file.py). 
 
 ### 2.5. Create a ground truth file for the entity ranking model
 
@@ -97,7 +98,7 @@ For usage instructions, run the scripts with `--help`.
 
 For ease of reproducibility, we use the easy-to-use library called **OpenMatch** [[Code](https://github.com/thunlp/OpenMatch)] [[Paper](https://dl.acm.org/doi/abs/10.1145/3404835.3462789)] to train the neural baselines for entity aspect linking (BERT, KNRM, Conv-KNRM in Table 1), as well as the entity ranking models `BERT-PRFPsg` and `BERT-LeadText`. The train/test/dev data can be downloaded above. Alternatively, you may create the data yourself using the code provided in this repository by following the instructions above. 
 
-**Details of training.**  We use the `bert-base-uncased` version of BERT. We use the `pairwise margin ranking loss` to fine-tune our model using the `Adam optimizer`, `learning rate=2e-5`, and `batch size=8`. 
+**Details of training.**  We use the **`bert-base-uncased`** version of BERT. We use the **`pairwise margin ranking loss`** to fine-tune our model using the **`Adam optimizer`**, **`learning rate = 2e-5`**, and **`batch size = 8`**. 
 
 The trained models are available for download through the links above. 
 
