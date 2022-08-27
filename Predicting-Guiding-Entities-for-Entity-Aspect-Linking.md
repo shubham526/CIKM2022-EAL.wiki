@@ -29,7 +29,7 @@ All data associated with this work is licensed and released under a
 |:--------|:-------------|
 | [Entity ranking dataset](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/Edl0jroPjVVMkv_tqFWHFuwBdCOpmBv0c372zhxx9-f2Gw?e=8bcos2) | Entity ranking dataset derived from the entity aspect linking dataset above.|
 | [Trained models](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUUYy3R44EZFk2ldwljWsJYBqVuIPm0ll6Z6uK40KdAkOg?e=MRFT05) | Trained models (entity ranking + entity aspect linking baselines).|
-| [Runs](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUiYz7j_c3BKseBtKiFqi58Btu9_9rI3OKm7hww4Hy58aA?e=6mIfHH) | Both entity ranking runs and aspect ranking runs provided.|
+| [Runs](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUiYz7j_c3BKseBtKiFqi58Btu9_9rI3OKm7hww4Hy58aA?e=6mIfHH) | Both entity ranking runs and aspect ranking runs provided. Runs in standard TREC format.|
 | [Learning-To-Rank](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EXcspVvT5NRFq3YSZU4o83IBLGwuy8TyEYxkiDKyPJTl6g?e=Cprzba) | Both runs as well as trained models are provided.|
 | [Entity embeddings](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EUBoNIM0dBlLr3bKQ5PthZ4BKkiNKbKHgxkpU572SGuYJQ?e=zdYwjn) | Mapping from CAR EntityIds to Wikipedia2Vec/E-BERT embeddings.|
 
@@ -112,6 +112,8 @@ For ease of reproducibility, we use the easy-to-use library called **RankLips**.
 - `restarts = 10`
 - `threads = 20`
 - `folds = 5` (We train with 5-fold cross-validation by setting the `--train-cv` flag).
+
+The trained models and run files are available for download through the links above. 
 
 ## Acknowledgement
 This material is based upon work supported by the Dissertation Year Fellowship awarded to Shubham Chatterjee by the University of New Hampshire, Durham, USA. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the University of New Hampshire.
