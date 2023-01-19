@@ -75,6 +75,10 @@ In this work, we derive a "ground truth" of entities from the entity aspect link
 
 To create this entity ground truth, use the script [`make_qrel_file.py`](https://github.com/shubham526/CIKM-2022-EAL/blob/main/make_qrel_file.py). The ground truth is saved in standard TREC format which is compatible with [`trec_eval`](https://github.com/usnistgov/trec_eval). 
 
+### 2.6. Train BERT for entity ranking using data created above
+
+To train BERT for entity ranking, the code is available [here](https://github.com/shubham526/SIGIR2022-BERT-ER/tree/main/python/bert_ranking).
+
 ## 3. Mapping from CAR EntityIds to Wikipedia2Vec/E-BERT embeddings
 
 The entity ranking method `Relatedness` described under RQ3 in Section 5 of the paper ranks entities using the cosine similarity of entity embeddings. The entityIds in the entity aspect linking dataset from Ramsdell et al. are in the format of entityIds from TREC Complex Answer Retrieval (i.e., of the form `enwiki:`). For ease of reproducibility and use, we map the CAR entityIds (found in paragraphs from the `paragraphCorpus` of the TREC CAR dataset) to the Wikipedia2Vec and E-BERT embeddings. We provide this mapping in JSON format for download above. Alternatively, you may also create these files yourself (see instructions below). 
